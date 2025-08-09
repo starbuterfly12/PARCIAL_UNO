@@ -1,0 +1,144 @@
+/* ====== Paleta y base ====== */
+:root{
+  --ink:#111;            /* siempre texto negro */
+  --bg1:#f8fbff;
+  --bg2:#fef6ff;
+  --card:#ffffff;
+  --line:#e9eef5;
+
+  --brand:#ffd166;       /* amarillo suave */
+  --accent:#a0e7e5;      /* aqua pastel */
+  --accent2:#bdb2ff;     /* lila pastel */
+  --accent3:#ffd6e7;     /* rosa pastel */
+
+  --shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family: system-ui, Arial, sans-serif;
+  color: var(--ink);
+  min-height:100vh;
+  background: radial-gradient(1200px 600px at 10% -10%, var(--bg2), transparent 60%),
+              radial-gradient(900px 500px at 110% 10%, var(--bg1), transparent 60%),
+              #fff;
+  padding: 28px 18px 48px;
+}
+
+/* ====== Layout / container ====== */
+.container{max-width: 1100px; margin: 0 auto;}
+
+/* ====== Títulos ====== */
+h1{
+  text-align:center;
+  font-size: clamp(28px, 4vw, 40px);
+  margin: 0 0 18px;
+  position: relative;
+}
+h1::after{
+  content:"";
+  display:block;
+  width: 160px;
+  height: 10px;
+  margin: 10px auto 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--brand), var(--accent2));
+  box-shadow: 0 4px 14px rgba(0,0,0,.08);
+}
+
+h2{ margin: 0 0 12px; }
+
+/* ====== Cards ====== */
+.card{
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 16px;
+  margin: 0 0 20px;
+  box-shadow: var(--shadow);
+}
+
+/* ====== Formularios ====== */
+label{display:block; margin: 10px 0 6px; font-weight: 600;}
+input, select{
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background:
+    linear-gradient(0deg, #fff, #fff) padding-box,
+    linear-gradient(90deg, var(--accent), var(--accent2)) border-box;
+  /* Texto siempre negro */
+  color: var(--ink);
+  outline: none;
+  transition: transform .08s ease, box-shadow .15s ease, border-color .2s ease;
+}
+input::placeholder{ color: #777; }
+input:focus, select:focus{
+  border-color: transparent;
+  box-shadow: 0 0 0 4px rgba(160,231,229,.35);
+  transform: translateY(-1px);
+}
+
+/* grid de campos */
+.grid{
+  display:grid;
+  gap:12px;
+  grid-template-columns: repeat(4,1fr);
+}
+@media (max-width: 900px){
+  .grid{ grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px){
+  .grid{ grid-template-columns: 1fr; }
+}
+
+/* ====== Botones ====== */
+.actions{ margin-top: 12px; display:flex; gap:10px; flex-wrap: wrap; }
+
+button{
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 2px solid #0000;     /* invisible, lo pintamos con gradient */
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(90deg, var(--brand), var(--accent3)) border-box;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .08s ease, box-shadow .15s ease, filter .15s ease;
+}
+button:hover{ transform: translateY(-1px); filter: brightness(1.03); }
+button:active{ transform: translateY(0); filter: brightness(.98); }
+
+button.secondary{
+  background:
+    linear-gradient(#fff,#fff) padding-box,
+    linear-gradient(90deg, var(--line), #dcdcdc) border-box;
+}
+
+/* ====== Tabla ====== */
+table{ width:100%; border-collapse: collapse; overflow:hidden; border-radius: 14px; }
+thead th{
+  background: linear-gradient(90deg, var(--accent), var(--brand), var(--accent2));
+  color: var(--ink);
+  text-transform: uppercase;
+  letter-spacing: .5px;
+}
+th, td{ padding: 12px; border: 1px solid var(--line); }
+
+tbody tr:nth-child(odd){ background: #fcfcff; }
+tbody tr:hover{ background: #f7fbff; }
+
+/* selects dentro de la tabla más compactos */
+td select{ padding: 6px 10px; border-radius: 10px; }
+
+/* ====== Chips (por si quieres usarlas en algún momento) ====== */
+.chip{
+  display:inline-block; padding: 6px 10px; border-radius: 999px;
+  background: var(--muted,#f5f5f5);
+  border: 1px solid var(--line);
+  color: var(--ink); font-weight: 600; font-size: 12px;
+}

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tablero de Retos</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Tablero de Retos</h1>
+
+    <!-- Crear / Editar -->
+    <section class="card">
+      <h2 id="form-title">Crear Reto</h2>
+      <form id="reto-form">
+        <input type="hidden" id="id" />
+        <div class="grid">
+          <div>
+            <label for="titulo">Título</label>
+            <input id="titulo" placeholder="Título del reto" required />
+          </div>
+          <div>
+            <label for="descripcion">Descripción</label>
+            <input id="descripcion" placeholder="Breve descripción" required />
+          </div>
+          <div>
+            <label for="categoria">Categoría</label>
+            <input id="categoria" placeholder="Ej: educación, salud..." required />
+          </div>
+          <div>
+            <label for="dificultad">Dificultad</label>
+            <select id="dificultad" required>
+              <option value="">(seleccionar)</option>
+              <option value="bajo">bajo</option>
+              <option value="medio">medio</option>
+              <option value="alto">alto</option>
+            </select>
+          </div>
+          <div>
+            <label for="estado">Estado</label>
+            <select id="estado" required>
+              <option value="">(seleccionar)</option>
+              <option value="pendiente">pendiente</option>
+              <option value="proceso">proceso</option>
+              <option value="completado">completado</option>
+            </select>
+          </div>
+        </div>
+        <div class="actions">
+          <button type="submit">Guardar</button>
+          <button type="button" id="cancelar" class="secondary" hidden>Cancelar</button>
+          <button type="reset" class="secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Filtros -->
+    <section class="card">
+      <h2>Filtros</h2>
+      <div class="grid">
+        <div>
+          <label for="f_categoria">Categoría</label>
+          <input id="f_categoria" placeholder="Ej: educación" />
+        </div>
+        <div>
+          <label for="f_dificultad">Dificultad</label>
+          <select id="f_dificultad">
+            <option value="">(todas)</option>
+            <option value="bajo">bajo</option>
+            <option value="medio">medio</option>
+            <option value="alto">alto</option>
+          </select>
+        </div>
+        <div>
+          <label for="f_estado">Estado</label>
+          <select id="f_estado">
+            <option value="">(todos)</option>
+            <option value="pendiente">pendiente</option>
+            <option value="proceso">proceso</option>
+            <option value="completado">completado</option>
+          </select>
+        </div>
+        <div class="actions">
+          <button id="filtrar" type="button">Aplicar</button>
+          <button id="limpiar" type="button" class="secondary">Limpiar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Listado -->
+    <section class="card">
+      <h2>Lista de Retos</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th><th>Título</th><th>Descripción</th><th>Categoría</th>
+            <th>Dificultad</th><th>Estado</th><th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
